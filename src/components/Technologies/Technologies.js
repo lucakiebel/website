@@ -18,7 +18,7 @@ const Technologies = () =>  (
         <ListContainer>
           <ListTitle>Web Front-End</ListTitle>
           <ListParagraph>
-            Experiece with <br />
+            Experience with <br />
             Vue.js, React, Next.js
           </ListParagraph>
         </ListContainer>

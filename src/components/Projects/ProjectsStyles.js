@@ -1,8 +1,9 @@
 import styled from 'styled-components';
 
 export const Img = styled.img`
+  display: block;
   width:100%;
-  height:100%;
+  height:auto;
   object-fit: cover;
   overflow: hidden;
 `
@@ -17,8 +18,8 @@ row-gap: 3rem;
 @media ${(props) => props.theme.breakpoints.sm} {
   display: flex;
   flex-direction: column;
-  padding: 2rem;
-  padding-bottom: 0;
+  align-items: center;
+  padding: 2rem 1.6rem 0;
 }
 
 `
@@ -29,6 +30,7 @@ export const BlogCard = styled.div`
   width: 400px;
   @media ${(props) => props.theme.breakpoints.sm} {
     width: 100%;
+    max-width: 400px;
   }
 `;
 export const TitleContent = styled.div`
@@ -45,6 +47,11 @@ export const HeaderThree = styled.h3`
   color: #9cc9e3;
   padding: .5rem 0;
   font-size: ${(props) => props.title ? '3rem' : '2rem'};
+  @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: ${(props) => props.title ? '2.4rem' : '2rem'};
+    letter-spacing: 1px;
+    padding: .5rem 1.6rem;
+  }
 `;
 
 export const Hr = styled.hr`
@@ -70,13 +77,14 @@ export const CardInfo = styled.p`
   width: 100%;
   padding: 0 50px;
   color: #e4e6e7;
-  font-style: 2rem;
+  font-size: 1.6rem;
   line-height: 24px;
   text-align: justify;
   @media ${(props) => props.theme.breakpoints.sm} {
-    padding:.3rem
-  
-}
+    padding: 0 2rem;
+    line-height: 26px;
+    text-align: left;
+  }
 `;
 
 
@@ -103,8 +111,11 @@ transition: 0.5s;
 
 export const TagList = styled.ul`
 display: flex;
-justify-content: space-around;
-padding: 2rem;
+flex-wrap: wrap;
+justify-content: center;
+column-gap: 1.6rem;
+row-gap: .8rem;
+padding: 1.6rem 2rem;
 `
 export const Tag = styled.li`
 color: #d8bfbf;

@@ -15,7 +15,7 @@ const Projects = () => (
       {projects.slice().reverse().map((p, i) => {
         return (
           <BlogCard key={i}>
-          {p.image && <Img src={p.image} alt={p.title}/>}
+          {p.image && <Img src={p.image} alt={p.title} loading="lazy" decoding="async"/>}
             <TitleContent>
               <HeaderThree title>{p.title}</HeaderThree>
               <Hr />

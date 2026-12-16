@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaStackOverflow, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaStackOverflow } from 'react-icons/fa';
 
 import { SocialIcons } from '../Header/HeaderStyles';
 import { CompanyContainer, FooterWrapper, Link, LinkColumn, LinkItem, LinkList, LinkTitle, Slogan, SocialContainer, SocialIconsContainer } from './FooterStyles';
@@ -27,9 +27,6 @@ const Footer = () => {
           </SocialIcons>
           <SocialIcons href="https://link.luca-kiebel.de/soM9A5">
             <FaLinkedin size="3rem" />
-          </SocialIcons>
-          <SocialIcons href="https://link.luca-kiebel.de/5UH0dk">
-            <FaTwitter size="3rem"/>
           </SocialIcons>
           <SocialIcons href="https://link.luca-kiebel.de/YBlyq4">
             <FaStackOverflow size="3rem"/>

@@ -1,8 +1,7 @@
 import React from 'react';
 
 import { Section, SectionText, SectionTitle } from '../../styles/GlobalComponents';
-import Button from '../../styles/GlobalComponents/Button';
-import { LeftSection } from './HeroStyles';
+import { HeroLink, LeftSection } from './HeroStyles';
 
 const Hero = (props) => (
   <>
@@ -13,7 +12,7 @@ const Hero = (props) => (
           Luca Kiebel
         </SectionTitle>
         <SectionText>
-        Road-Bike Racer at <a href="https://www.rsv-muenster.de" target="_blank">RSV Münster</a> <br /> Senior Software Engineer at <a href="https://adesso.de" target="_blank">adesso SE</a>
+        Road-Bike Racer at <HeroLink href="https://www.rsv-muenster.de" target="_blank" rel="noopener noreferrer">RSV Münster</HeroLink> <br /> Senior Software Engineer at <HeroLink href="https://adesso.de" target="_blank" rel="noopener noreferrer">adesso SE</HeroLink>
         </SectionText>
       </LeftSection>
     </Section>

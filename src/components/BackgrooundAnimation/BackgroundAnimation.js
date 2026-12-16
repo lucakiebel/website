@@ -1,8 +1,11 @@
 import React from 'react';
 
 const BackgroundAnimation = () => (
-  <div>
+  <div style={{ width: '100%', minWidth: 0 }}>
     <svg
+      aria-hidden="true"
+      focusable="false"
+      style={{ display: 'block', width: '100%', height: 'auto' }}
       className="BgAnimation__svg"
       viewBox="0 0 602 602"
       fill="none"
@@ -54,7 +57,7 @@ const BackgroundAnimation = () => (
         transform="translate(-295.027 -193.118)"
         rx="1.07306"
         ry="1.07433"
-        fill="#46737"
+        fill="#F46737"
       >
         <animateMotion
           dur="5s"

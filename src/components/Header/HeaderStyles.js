@@ -31,7 +31,7 @@ export const Div2 = styled.div`
   display: flex;
   justify-content: space-around;
   @media ${(props) => props.theme.breakpoints.sm} {
-    grid-area: 2 / 2 / 3 / 5;
+    grid-area: 2 / 1 / 3 / 6;
   }
 `;
 export const Div3 = styled.div`
@@ -41,7 +41,8 @@ export const Div3 = styled.div`
   align-items: center;
   @media ${(props) => props.theme.breakpoints.sm} {
     align-items: center;
-    grid-area: 1 / 4 / 2 / 6;
+    justify-content: flex-end;
+    grid-area: 1 / 3 / 2 / 6;
   }
 `;
 
@@ -57,6 +58,8 @@ export const NavLink = styled.a`
     cursor: pointer;
   }
   @media ${(props) => props.theme.breakpoints.sm} {
+    font-size: 1.8rem;
+    line-height: 28px;
     padding: 0.5rem;
   }
 `;
@@ -115,6 +118,13 @@ transition: 0.3s ease;
 color: white;
 border-radius: 50px;
   padding: 8px;
+  @media ${(props) => props.theme.breakpoints.sm} {
+    padding: 4px;
+    & svg {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
 &:hover {
     background-color: #212d45;
     transform: scale(1.2);

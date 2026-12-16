@@ -26,6 +26,7 @@ const GlobalStyles = createGlobalStyle`
     font-family: ${props => props.theme.fonts.title};
   }
   a {
+    color: inherit;
     text-decoration: none;
   }
   li{
