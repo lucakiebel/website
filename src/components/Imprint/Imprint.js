@@ -15,8 +15,8 @@ const Imprint = () => {
             Luca Kiebel
         </SectionText>
         <SectionText>
-        Bruchfeldweg 12<br />
-            48161 Münster<br />
+        Brockmannstraße 3<br />
+            48163 Münster<br />
             Germany
         </SectionText>
         <SectionText>
