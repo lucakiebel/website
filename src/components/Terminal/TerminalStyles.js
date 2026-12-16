@@ -82,10 +82,12 @@ export const FastfetchWrap = styled.div`
   align-items: flex-start;
 `;
 
-export const FastfetchArt = styled.pre`
-  margin: 0;
-  color: ${colors.value};
-  line-height: 1.3;
+export const FastfetchArt = styled.div`
+  line-height: 1.15;
+`;
+
+export const ArtLine = styled.div`
+  white-space: pre;
 `;
 
 export const ErrorLine = styled.div`

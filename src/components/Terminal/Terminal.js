@@ -5,6 +5,7 @@ import {
   Chip,
   Chips,
   CmdButton,
+  ArtLine,
   ErrorLine,
   FastfetchArt,
   FastfetchWrap,
@@ -46,6 +47,47 @@ const JsonLink = ({ href, children, external = true }) => (
     <Str>"</Str>
   </>
 );
+
+// Pixel template for the fastfetch logo. Filled cells are rendered like
+// classic neofetch ASCII art: dense letters in the core, lighter
+// punctuation towards the contour (M -> o -> : -> .).
+const LK_MAP = [
+  '####.........####......###',
+  '####.........####....####.',
+  '####.........####..####...',
+  '####.........####.####....',
+  '####.........#######......',
+  '####.........######.......',
+  '####.........#####........',
+  '####.........#####........',
+  '####.........######.......',
+  '####.........#######......',
+  '####.........####.###.....',
+  '####.........####..####...',
+  '##########...####....####.',
+  '##########...####.....####',
+  '##########...####.....####',
+];
+const FASTFETCH_LOGO = LK_MAP.map((row, y) =>
+  row
+    .split('')
+    .map((c, x) => {
+      if (c !== '#') return ' ';
+      const neighbours = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(
+        ([dx, dy]) => LK_MAP[y + dy]?.[x + dx] === '#',
+      ).length;
+      if (neighbours >= 4) return 'M';
+      if (neighbours === 3) return 'o';
+      if (neighbours === 2) return ':';
+      return '.';
+    })
+    .join('')
+    .replace(/\s+$/, ''),
+);
+const FASTFETCH_LOGO_COLORS = [
+  '#A8FF60', '#9BF26E', '#8FEF7D', '#82E98C', '#76E49C', '#6BDFAB', '#60D9B9',
+  '#58D3C2', '#52CECC', '#4CC9DB', '#55BFE3', '#5BBCEA', '#6FAEF4', '#84BFFC', '#96CBFE',
+];
 
 const Prompt = () => (
   <>
@@ -153,8 +195,10 @@ const Terminal = () => {
         const uptime = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
         return (
           <FastfetchWrap>
-            <FastfetchArt>
-              {'█    █ █\n█    ██\n█    █\n█    ██\n███  █ █'}
+            <FastfetchArt aria-hidden="true">
+              {FASTFETCH_LOGO.map((line, i) => (
+                <ArtLine key={i} style={{ color: FASTFETCH_LOGO_COLORS[i] }}>{line}</ArtLine>
+              ))}
             </FastfetchArt>
             <div>
               <Line><Str>guest@lk</Str></Line>
@@ -165,7 +209,12 @@ const Terminal = () => {
               <Line><Key>Terminal</Key>: guest@lk</Line>
               <Line><Key>Uptime</Key>: {uptime}</Line>
               <Line><Key>Projects</Key>: {orderedProjects.length}</Line>
-              <Line><Key>Location</Key>: Münster, Germany</Line>
+              <Line><Key>DE</Key>: None (pure terminal)</Line>
+              <Line><Key>Theme</Key>: lk-dark</Line>
+              <Line><Key>Cursor</Key>: Block</Line>
+              <Line><Key>Icons</Key>: None</Line>
+              <Line><Key>Resolution</Key>: {window.screen.width}x{window.screen.height}</Line>
+              <Line><Key>Locale</Key>: Münster, Germany</Line>
             </div>
           </FastfetchWrap>
         );
