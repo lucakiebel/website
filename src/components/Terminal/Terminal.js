@@ -6,6 +6,8 @@ import {
   Chips,
   CmdButton,
   ErrorLine,
+  FastfetchArt,
+  FastfetchWrap,
   Input,
   Key,
   Line,
@@ -26,8 +28,8 @@ import {
 
 const orderedProjects = [...projects].reverse();
 
-const COMMANDS = ['help', 'about', 'projects', 'project', 'tech', 'timeline', 'contact', 'whoami', 'clear'];
-const ALIASES = { social: 'contact', skills: 'tech', history: 'timeline' };
+const COMMANDS = ['help', 'about', 'projects', 'project', 'tech', 'timeline', 'contact', 'whoami', 'fastfetch', 'clear'];
+const ALIASES = { social: 'contact', skills: 'tech', history: 'timeline', neofetch: 'fastfetch' };
 const CHIPS = ['help', 'about', 'projects', 'tech', 'timeline', 'contact', 'clear'];
 
 const Q = ({ children }) => <Str>"{children}"</Str>;
@@ -52,27 +54,28 @@ const Prompt = () => (
   </>
 );
 
-const bootOutput = (
+const aboutOutput = (
   <>
     <Line>{'{'}</Line>
-    <Line>  <Key>"name"</Key>: <Q>Luca Kiebel</Q>,</Line>
-    <Line>  <Key>"role"</Key>: <Q>Senior Software Engineer</Q>,</Line>
+    <Line>  <Key>"now"</Key>: <Q>Senior Software Engineer</Q>,</Line>
     <Line>  <Key>"company"</Key>: <Q>adesso SE</Q>,</Line>
+    <Line>  <Key>"before"</Key>: <Q>CTO &amp; Co-Founder @ nibyou</Q>,</Line>
+    <Line>  <Key>"also"</Key>: <Q>Certified Data Protection Officer</Q>,</Line>
     <Line>  <Key>"racing"</Key>: <Q>Road-Bike @ RSV Münster</Q>,</Line>
-    <Line>  <Key>"location"</Key>: <Q>Münster, Germany</Q>,</Line>
-    <Line>  <Key>"hint"</Key>: <Q>type `help` to explore</Q></Line>
+    <Line>  <Key>"based_in"</Key>: <Q>Münster, Germany</Q></Line>
     <Line>{'}'}</Line>
   </>
 );
 
 const Terminal = () => {
-  const [entries, setEntries] = useState([{ id: 0, boot: true, output: bootOutput }]);
+  const [entries, setEntries] = useState([{ id: 0, input: 'about', output: aboutOutput }]);
   const [value, setValue] = useState('');
   const [cmdHistory, setCmdHistory] = useState([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
   const inputRef = useRef(null);
   const bottomRef = useRef(null);
   const idRef = useRef(1);
+  const startedAtRef = useRef(Date.now());
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: 'end' });
@@ -136,23 +139,37 @@ const Terminal = () => {
             <Line>  <Str>timeline</Str>            <Muted>career timeline</Muted></Line>
             <Line>  <Str>contact</Str>             <Muted>contact &amp; social links</Muted></Line>
             <Line>  <Str>whoami</Str>              <Muted>print current user</Muted></Line>
+            <Line>  <Str>fastfetch</Str>           <Muted>system info</Muted></Line>
             <Line>  <Str>clear</Str>               <Muted>clear terminal</Muted></Line>
             <Line><Muted>aliases: social, skills, history — ↑/↓ for history, Tab to complete</Muted></Line>
           </>
         );
       case 'about':
+        return aboutOutput;
+      case 'fastfetch': {
+        const upMs = Date.now() - startedAtRef.current;
+        const mins = Math.floor(upMs / 60000);
+        const secs = Math.floor(upMs / 1000) % 60;
+        const uptime = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
         return (
-          <>
-            <Line>{'{'}</Line>
-            <Line>  <Key>"now"</Key>: <Q>Senior Software Engineer</Q>,</Line>
-            <Line>  <Key>"company"</Key>: <Q>adesso SE</Q>,</Line>
-            <Line>  <Key>"before"</Key>: <Q>CTO &amp; Co-Founder @ nibyou</Q>,</Line>
-            <Line>  <Key>"also"</Key>: <Q>Certified Data Protection Officer</Q>,</Line>
-            <Line>  <Key>"racing"</Key>: <Q>Road-Bike @ RSV Münster</Q>,</Line>
-            <Line>  <Key>"based_in"</Key>: <Q>Münster, Germany</Q></Line>
-            <Line>{'}'}</Line>
-          </>
+          <FastfetchWrap>
+            <FastfetchArt>
+              {'█    █ █\n█    ██\n█    █\n█    ██\n███  █ █'}
+            </FastfetchArt>
+            <div>
+              <Line><Str>guest@lk</Str></Line>
+              <Line><Muted>------------</Muted></Line>
+              <Line><Key>OS</Key>: Cloudflare Pages (Web)</Line>
+              <Line><Key>Host</Key>: tui.luca-kiebel.de</Line>
+              <Line><Key>Shell</Key>: lksh</Line>
+              <Line><Key>Terminal</Key>: guest@lk</Line>
+              <Line><Key>Uptime</Key>: {uptime}</Line>
+              <Line><Key>Projects</Key>: {orderedProjects.length}</Line>
+              <Line><Key>Location</Key>: Münster, Germany</Line>
+            </div>
+          </FastfetchWrap>
         );
+      }
       case 'projects':
         return (
           <>
@@ -334,18 +351,14 @@ const Terminal = () => {
           <span>tui — type &quot;help&quot;</span>
         </TopLine>
         <Log role="log" aria-live="polite">
-          {entries.map((entry) =>
-            entry.boot ? (
-              <React.Fragment key={entry.id}>{entry.output}</React.Fragment>
-            ) : (
-              <React.Fragment key={entry.id}>
-                <Line>
-                  <Prompt /> <span>{entry.input}</span>
-                </Line>
-                {entry.output}
-              </React.Fragment>
-            ),
-          )}
+          {entries.map((entry) => (
+            <React.Fragment key={entry.id}>
+              <Line>
+                <Prompt /> <span>{entry.input}</span>
+              </Line>
+              {entry.output}
+            </React.Fragment>
+          ))}
         </Log>
         <PromptLine
           onSubmit={(e) => {

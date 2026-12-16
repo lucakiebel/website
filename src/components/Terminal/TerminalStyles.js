@@ -75,6 +75,19 @@ export const Muted = styled.span`
   color: ${colors.dim};
 `;
 
+export const FastfetchWrap = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: flex-start;
+`;
+
+export const FastfetchArt = styled.pre`
+  margin: 0;
+  color: ${colors.value};
+  line-height: 1.3;
+`;
+
 export const ErrorLine = styled.div`
   color: ${colors.error};
   white-space: pre-wrap;
