@@ -162,6 +162,14 @@ export const projects = [
     source: "https://github.com/lucakiebel/pudelhoch",
     position: ["Developer"],
     tags: ["TypeScript", "Vite", "Canvas", "PWA", "Cloudflare"]
+  },
+  {
+    title: "Wolkenjogger",
+    description: "Wolkenjogger is an endless runner across the rooftops of a big city that you can install on your phone and play offline, without ads or an account. Jump the gaps, slide under made-up billboards, take the corners and cross the arms of cranes.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/wolkenjogger.jpg",
+    visit: "https://wolkenjogger.kiebel.net",
+    position: ["Developer"],
+    tags: ["TypeScript", "Three.js", "WebGL", "PWA", "Cloudflare"]
   }
 ];
 
