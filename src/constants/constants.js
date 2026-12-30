@@ -130,6 +130,38 @@ export const projects = [
     image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/a-kpi.png",
     position: ["Software Engineer"],
     tags: ["NestJS", "PostgreSQL", "Vue.js", "MQTT"]
+  },
+  {
+    title: "AMIKI Hub",
+    description: "AMIKI Hub is an AI platform for the business departments of Deka Immobilien. Each tile automates one recurring, standardised process: upload documents, let the AI prepare the work, review it and get the result as Word, Excel or PDF. The human stays in the loop and makes the decisions.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/amiki-hub2.png",
+    position: ["Lead Engineer (via adesso)"],
+    tags: ["Python", "Spring", "PostgreSQL", "AI"]
+  },
+  {
+    title: "AFB MVZ",
+    description: "AFB MVZ is the digital member register and admin portal of the Alte Freiberger Burschenschaft Glückauf zu Clausthal. It replaces the legacy system with a member directory, status history, offices per semester, an audit trail, GDPR-compliant deletion and self-service for every member.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/afb-mvz.png",
+    position: ["Developer"],
+    tags: ["NestJS", "PostgreSQL", "Vue.js", "Quasar", "Keycloak"]
+  },
+  {
+    title: "Pfeilfrei",
+    description: "Pfeilfrei is a minimalist arrow puzzle you can install on your phone and play offline. Tap an arrow and, if its way is clear, it glides off the board. Clear the whole grid before your three hearts are gone, in classic, shape, cube and daily puzzle modes.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/pfeile.puzzle.png",
+    visit: "https://pfeile-puzzle.kiebel.net",
+    source: "https://github.com/lucakiebel/pfeile-puzzle",
+    position: ["Developer"],
+    tags: ["TypeScript", "Vite", "PWA", "NestJS", "Cloudflare"]
+  },
+  {
+    title: "Pudelhoch",
+    description: "Pudelhoch is a jumping game you can install on your phone and play offline, without ads or an account. The poodle jumps by itself, you steer it and make it bark.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/poodle-jump.png",
+    visit: "https://pudelhoch.kiebel.net",
+    source: "https://github.com/lucakiebel/pudelhoch",
+    position: ["Developer"],
+    tags: ["TypeScript", "Vite", "Canvas", "PWA", "Cloudflare"]
   }
 ];
 
