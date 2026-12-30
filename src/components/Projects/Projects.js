@@ -5,9 +5,9 @@ import { Section, SectionDivider, SectionTitle, SectionText } from '../../styles
 import { projects } from '../../constants/constants';
 
 const Projects = () => (
-  <Section nopadding id="projects">
+  <Section $nopadding id="projects">
     <SectionDivider />
-    <SectionTitle main>Projects</SectionTitle>
+    <SectionTitle $main>Projects</SectionTitle>
     <SectionText>
       Here are the projects I participate in
     </SectionText>
@@ -17,7 +17,7 @@ const Projects = () => (
           <BlogCard key={i}>
           {p.image && <Img src={p.image} alt={p.title} loading="lazy" decoding="async"/>}
             <TitleContent>
-              <HeaderThree title>{p.title}</HeaderThree>
+              <HeaderThree $title>{p.title}</HeaderThree>
               <Hr />
             </TitleContent>
             <CardInfo className="card-info">{p.description}</CardInfo>

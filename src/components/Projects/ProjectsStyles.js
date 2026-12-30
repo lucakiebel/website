@@ -46,9 +46,9 @@ export const HeaderThree = styled.h3`
   letter-spacing: 2px;
   color: #9cc9e3;
   padding: .5rem 0;
-  font-size: ${(props) => props.title ? '3rem' : '2rem'};
+  font-size: ${(props) => props.$title ? '3rem' : '2rem'};
   @media ${(props) => props.theme.breakpoints.sm} {
-    font-size: ${(props) => props.title ? '2.4rem' : '2rem'};
+    font-size: ${(props) => props.$title ? '2.4rem' : '2rem'};
     letter-spacing: 1px;
     padding: .5rem 1.6rem;
   }
