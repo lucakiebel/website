@@ -7,7 +7,7 @@ import { Section } from '../styles/GlobalComponents';
 const Impressum = () => {
   return (
     <Layout>
-      <Section grid>
+      <Section $grid>
         <Hero />
         <BgAnimation />
       </Section>

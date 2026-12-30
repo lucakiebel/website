@@ -8,27 +8,19 @@ import { Container, Div1, Div2, Div3, NavLink, SocialIcons } from './HeaderStyle
 const Header = () =>  (
   <Container>
     <Div1>
-      <Link href="/">
-        <a style={{ display: 'flex', alignItems: 'center', color:"white" }}>
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', color:"white" }}>
           <DiCode size="3rem" /> <span>Luca Kiebel</span>
-        </a>
       </Link>
     </Div1>
     <Div2>
       <li>
-        <Link href="/#projects">
-          <NavLink>Projects</NavLink>
-        </Link>
+        <NavLink as={Link} href="/#projects">Projects</NavLink>
       </li>
       <li>
-        <Link href="/#tech">
-          <NavLink>Technologies</NavLink>
-        </Link>
+        <NavLink as={Link} href="/#tech">Technologies</NavLink>
       </li>        
       <li>
-        <Link href="/#about">
-          <NavLink>About</NavLink>
-        </Link>
+        <NavLink as={Link} href="/#about">About</NavLink>
       </li>        
     </Div2>
       <Div3>

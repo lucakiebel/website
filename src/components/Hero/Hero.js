@@ -5,9 +5,9 @@ import { HeroLink, LeftSection } from './HeroStyles';
 
 const Hero = (props) => (
   <>
-    <Section row nopadding>
+    <Section $row $nopadding>
       <LeftSection>
-        <SectionTitle main center>
+        <SectionTitle $main>
           Hello, My Name Is <br />
           Luca Kiebel
         </SectionTitle>

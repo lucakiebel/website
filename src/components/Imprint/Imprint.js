@@ -22,7 +22,7 @@ const Imprint = () => {
         <SectionText>
             Email: <LinkItem href="mailto:domains@luca-kiebel.de">domains@luca-kiebel.de</LinkItem>
         </SectionText>
-        <SectionText>
+        <SectionText as="div">
             <SubSectionTitle>Persons responsible for content in accordance with setion 18 Abs. 2 MStV:</SubSectionTitle> <br />
             Luca Kiebel
         </SectionText>
@@ -30,7 +30,7 @@ const Imprint = () => {
     </Section>
     <Section>
         <SectionTitle>Disclaimer</SectionTitle>
-        <SectionText>
+        <SectionText as="div">
             <SubSectionTitle>Accountability for content</SubSectionTitle><br />
             The contents of my pages have been created with the utmost care. However, I cannot guarantee the contents' accuracy, completeness or topicality. According to statutory provisions, I am furthermore responsible for my own content on these web pages. In this context, please note that I am accordingly not obliged to monitor merely the transmitted or saved information of third parties, or investigate circumstances pointing to illegal activity. My obligations to remove or block the use of information under generally applicable laws remain unaffected by this as per §§ 8 to 10 of the Telemedia Act (TMG).
             <br /> <br />

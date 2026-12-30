@@ -5,7 +5,7 @@ import { List, ListContainer, ListItem, ListParagraph, ListTitle } from './Techn
 
 const Technologies = () =>  (
   <Section id="tech">
-    <SectionDivider divider />
+    <SectionDivider $divider />
     <SectionTitle>Technologies</SectionTitle>
     <SectionText>
       Here are some Technologies I like working with
@@ -48,7 +48,7 @@ const Technologies = () =>  (
         </ListContainer>
       </ListItem>
     </List>
-    <SectionDivider colorAlt />
+    <SectionDivider $colorAlt />
   </Section>
 );
 
