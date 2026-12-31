@@ -164,10 +164,10 @@ export const projects = [
     tags: ["TypeScript", "Vite", "Canvas", "PWA", "Cloudflare"]
   },
   {
-    title: "Wolkenjogger",
-    description: "Wolkenjogger is an endless runner across the rooftops of a big city that you can install on your phone and play offline, without ads or an account. Jump the gaps, slide under made-up billboards, take the corners and cross the arms of cranes.",
-    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/wolkenjogger.jpg",
-    visit: "https://wolkenjogger.kiebel.net",
+    title: "Wolkenjogger 2",
+    description: "Wolkenjogger 2 is an endless runner across the rooftops of a big city that you can install on your phone and play offline, without ads or an account. Jump the gaps, collect light sparks, choose the quiet or the risky way at a fork and keep the watch drone off your back.",
+    image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/wolkenjogger-2.jpg",
+    visit: "https://wolkenjogger-2.kiebel.net",
     position: ["Developer"],
     tags: ["TypeScript", "Three.js", "WebGL", "PWA", "Cloudflare"]
   }
