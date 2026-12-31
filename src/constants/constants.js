@@ -165,7 +165,7 @@ export const projects = [
   },
   {
     title: "Wolkenjogger 2",
-    description: "Wolkenjogger 2 is an endless runner across the rooftops of a big city that you can install on your phone and play offline, without ads or an account. Jump the gaps, collect light sparks, choose the quiet or the risky way at a fork and keep the watch drone off your back.",
+    description: "Wolkenjogger 2 is an endless runner across the rooftops of a big city that you can install on your phone and play offline, without ads or an account. Jump the gaps, collect light sparks, choose the quiet or the risky way at a fork, keep the watch drone off your back and grab powerups such as an autopilot or a glider.",
     image: "https://s3.kiebel.net/public/luca-kiebel.de/projectimages/wolkenjogger-2.jpg",
     visit: "https://wolkenjogger-2.kiebel.net",
     source: "https://github.com/lucakiebel/wolkenjogger",
